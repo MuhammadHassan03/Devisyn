@@ -1,63 +1,54 @@
-import { SITE_URL, servicePriceLabel, site, usd } from "@/content/site";
+import { industries } from "@/content/industries";
+import { phases, processFaq } from "@/content/process";
+import { SITE_URL, site } from "@/content/site";
+import { solutions } from "@/content/solutions";
 
 export const dynamic = "force-static";
 
 function buildLlmsTxt(): string {
-  const { name, seo, services, industries, pricing, faq, contact } = site;
-
   const lines = [
-    `# ${name}`,
+    `# ${site.name}`,
     "",
-    `> ${seo.description}`,
+    `> ${site.description}`,
     "",
-    `${name} is a done-for-you service for small businesses. We set it up and run it. The customer keeps their phone number and does not have to learn new software.`,
+    `${site.name} is an AI automation studio. It designs, builds and runs automated systems for customer communication, internal operations and sales follow-up. Its first market is the United Kingdom; it also works with international clients. Demonstrations on the website are simulated with example data.`,
     "",
-    "## Services",
+    "## Solutions",
     "",
-    ...services.map((s) => `- **${s.name}** (${servicePriceLabel(s)}): ${s.headline} ${s.body} Best for ${s.bestFor}.`),
-    "",
-    "## Industries",
-    "",
-    ...industries.items.flatMap((i) => [
-      `### ${i.name}`,
-      `${i.headline} Recommended plan: ${i.plan}.`,
-      ...i.cards.map((c) => `- **${c.title}**: ${c.text}`),
+    ...solutions.flatMap((cat) => [
+      `### ${cat.name}`,
+      cat.intro,
+      ...cat.capabilities.map((c) => `- **${c.name}**: ${c.summary} Replaces: ${c.replaces}`),
       "",
     ]),
+    "## Industries",
     "",
-    "## Plans",
+    ...industries.map((i) => `- [${i.name}](${SITE_URL}/industries/${i.slug}) (${i.sectors.join(", ")}): ${i.intro}`),
     "",
-    `${pricing.footnote} Yearly billing saves 10%.`,
+    "## How engagements work",
     "",
-    ...pricing.plans.map((p) => `- **${p.name}** (${usd(p.priceMonthly)}/mo, ${usd(p.priceYearly)}/mo billed yearly, ${usd(p.setup)} setup): ${p.blurb} Includes: ${p.features.join("; ")}.`),
-    "",
-    "## Free missed-call check",
-    "",
-    contact.body,
+    ...phases.map((p) => `${p.n}. **${p.name}**: ${p.summary} You get: ${p.youGet}`),
     "",
     "## Frequently asked questions",
     "",
-    ...faq.items.flatMap((f) => [`**${f.q}**`, f.a, ""]),
+    ...processFaq.flatMap((f) => [`**${f.q}**`, f.a, ""]),
     "## Links",
     "",
-    `- [Home page](${SITE_URL}/)`,
-    `- [Services](${SITE_URL}/#services)`,
-    `- [Industries](${SITE_URL}/#industries)`,
-    `- [Live demo](${SITE_URL}/#demo)`,
+    `- [Home](${SITE_URL}/)`,
+    `- [Solutions](${SITE_URL}/solutions)`,
+    `- [Industries](${SITE_URL}/industries)`,
+    `- [How We Work](${SITE_URL}/how-we-work)`,
+    `- [About](${SITE_URL}/about)`,
+    `- [Book a Workflow Assessment](${SITE_URL}/contact)`,
     `- [Privacy](${SITE_URL}/privacy)`,
     `- [Terms](${SITE_URL}/terms)`,
-    `Contact: ${contact.email}`,
-    `- [Pricing](${SITE_URL}/#pricing)`,
-    `- [FAQ](${SITE_URL}/#faq)`,
-    `- [Get a free missed-call check](${SITE_URL}/#contact)`,
+    "",
+    `Contact: ${site.contact.email}`,
     "",
   ];
-
   return lines.join("\n");
 }
 
 export function GET() {
-  return new Response(buildLlmsTxt(), {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  return new Response(buildLlmsTxt(), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

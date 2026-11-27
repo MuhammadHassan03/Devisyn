@@ -1,0 +1,135 @@
+.form {
+  display: grid;
+  gap: var(--s-5) var(--grid-gap);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-1);
+  font-size: 1rem;
+  transition: border-color var(--dur-1);
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--ink-2);
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  border-color: var(--ink);
+}
+
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--signal);
+}
+
+.fieldError {
+  font-size: 0.875rem;
+  color: var(--signal);
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submitRow {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+  padding-top: var(--s-3);
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 36ch;
+}
+
+.error {
+  grid-column: 1 / -1;
+  padding: var(--s-4);
+  background: var(--signal-soft);
+  border-left: 2px solid var(--signal);
+  font-size: var(--fs-small);
+}
+
+.success {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-7) 0;
+  border-top: 1px solid var(--ink);
+}
+
+.success:focus {
+  outline: none;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.successText {
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+@media (min-width: 720px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+}

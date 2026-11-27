@@ -1,0 +1,5 @@
+.more {
+  margin-top: var(--s-7);
+  display: flex;
+  justify-content: flex-end;
+}

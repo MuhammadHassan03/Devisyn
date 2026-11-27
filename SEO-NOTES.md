@@ -1,5 +1,7 @@
 # SEO and AEO notes
 
+> **Update 27 Nov 2026:** the site is now multi-page (see README and REDESIGN.md). Crawler research below still applies; the sitemap lists every page, JSON-LD is per page (Organization site-wide, Service, FAQPage and BreadcrumbList where relevant), and the old pricing `OfferCatalog` was removed with the USD plans.
+
 Researched 2026-10-24. Most search results were vendor and agency blogs, so only claims that agreed across sources, or that came from a vendor's own docs, were acted on.
 
 ## What was implemented

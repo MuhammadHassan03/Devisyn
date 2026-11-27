@@ -5,7 +5,7 @@ import type { LeadContext, LeadValues } from "./leadSchema";
 export interface Lead extends LeadValues, LeadContext {
   userAgent: string;
   ip: string;
-  /** timestamp in America/Chicago, human readable */
+  /** timestamp in Europe/London, human readable */
   receivedAt: string;
 }
 
@@ -14,9 +14,9 @@ export type Delivery = "sheet" | "email";
 const TIMEOUT_MS = 10_000;
 const DEFAULT_FROM = "Devisyn Leads <onboarding@resend.dev>";
 
-export function chicagoTimestamp(date = new Date()): string {
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
+export function londonTimestamp(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
     year: "numeric",
     month: "short",
     day: "2-digit",
@@ -59,6 +59,7 @@ export async function sendToSheet(lead: Lead): Promise<void> {
       type: lead.type,
       email: lead.email,
       phone: lead.phone,
+      notes: lead.message,
       source: sourceLabel(lead),
       page: lead.page,
       referrer: lead.referrer,
@@ -85,6 +86,7 @@ function emailBodies(lead: Lead) {
     ["Type", lead.type],
     ["Email", lead.email],
     ["Phone", lead.phone || "(not given)"],
+    ["Message", lead.message || "(none)"],
     ["Source", sourceLabel(lead)],
     ["Page", lead.page || "(unknown)"],
     ["Referrer", lead.referrer || "(none)"],
@@ -93,7 +95,7 @@ function emailBodies(lead: Lead) {
   ];
 
   const text = [
-    `New lead: ${lead.business} (${lead.type})`,
+    `Assessment request: ${lead.business} (${lead.type})`,
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
@@ -104,15 +106,15 @@ function emailBodies(lead: Lead) {
   const cells = rows
     .map(
       ([label, value]) =>
-        `<tr><td style="padding:6px 16px 6px 0;color:#5a5952;font-size:13px;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;font-size:15px">${escapeHtml(value)}</td></tr>`,
+        `<tr><td style="padding:6px 16px 6px 0;color:#5a5952;font-size:13px;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;font-size:15px;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`,
     )
     .join("");
   const button = (href: string, label: string, dark: boolean) =>
-    `<a href="${escapeHtml(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:999px;border:1.5px solid #121314;background:${dark ? "#121314" : "#ffffff"};color:${dark ? "#fff8e8" : "#121314"};font-weight:600;text-decoration:none">${escapeHtml(label)}</a>`;
+    `<a href="${escapeHtml(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:999px;border:1.5px solid #151513;background:${dark ? "#151513" : "#ffffff"};color:${dark ? "#f3f0e8" : "#151513"};font-weight:600;text-decoration:none">${escapeHtml(label)}</a>`;
 
-  const html = `<!doctype html><html><body style="margin:0;background:#fff8e8;font-family:Arial,Helvetica,sans-serif;color:#121314">
+  const html = `<!doctype html><html><body style="margin:0;background:#f3f0e8;font-family:Arial,Helvetica,sans-serif;color:#151513">
 <div style="max-width:560px;margin:0 auto;padding:28px 20px">
-<p style="margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5a5952">New lead</p>
+<p style="margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5a5952">Workflow Assessment request</p>
 <h1 style="margin:0 0 20px;font-size:24px;line-height:1.2">${escapeHtml(lead.business)} <span style="font-weight:400;color:#5a5952">(${escapeHtml(lead.type)})</span></h1>
 <table style="border-collapse:collapse;width:100%">${cells}</table>
 <p style="margin:24px 0 0">${button(`mailto:${lead.email}`, "Reply", true)}${sheetUrl ? button(sheetUrl, "Open lead sheet", false) : ""}</p>
@@ -129,7 +131,7 @@ export async function sendEmail(lead: Lead): Promise<void> {
     from: process.env.LEAD_FROM_EMAIL || DEFAULT_FROM,
     to: [process.env.LEAD_TO_EMAIL!],
     replyTo: lead.email,
-    subject: `New lead: ${lead.business} (${lead.type})`.replace(/[\r\n]+/g, " "),
+    subject: `Assessment request: ${lead.business} (${lead.type})`.replace(/[\r\n]+/g, " "),
     html,
     text,
   });

@@ -1,0 +1,80 @@
+.phases {
+  padding-top: var(--s-8);
+}
+
+.assessment {
+  background: var(--paper-2);
+}
+
+.assessList {
+  grid-column: 1 / -1;
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.assessList li {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.assessList p {
+  color: var(--ink-2);
+}
+
+.n {
+  color: var(--muted);
+}
+
+.principles {
+  grid-column: 1 / -1;
+  display: grid;
+  border-top: 1px solid var(--line-dark);
+}
+
+.principles li {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.principles p {
+  color: var(--on-ink-muted);
+  max-width: 44ch;
+}
+
+.pTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.faq {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .assessList {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--grid-gap);
+  }
+
+  .principles {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--grid-gap);
+  }
+}
+
+@media (min-width: 1024px) {
+  .assessList,
+  .principles,
+  .faq {
+    grid-column: 4 / span 9;
+  }
+}

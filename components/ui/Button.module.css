@@ -1,27 +1,105 @@
-.button {
-  display: inline-block;
-  border: var(--border);
-  border-radius: var(--r-pill);
-  font-family: var(--font-body);
-  font-weight: 600;
-  text-align: center;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-1);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1;
   text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease);
 }
 
-.button:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-btn);
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
-.primary { background: var(--ink); color: var(--cream); }
-.secondary { background: var(--white); color: var(--ink); }
-.outline { background: transparent; color: var(--ink); }
-.light { background: var(--cream); color: var(--ink); border-color: var(--cream); }
-.light:hover { box-shadow: 0 10px 0 -4px var(--cream); }
+.md {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
 
-.sm { padding: var(--space-3) var(--space-5); font-size: var(--fs-small); }
-.md { padding: var(--space-3); font-size: var(--fs-body); }
-.lg { padding: var(--space-4) var(--space-6); font-size: var(--fs-body); }
+.lg {
+  min-height: 56px;
+  padding: 0 26px;
+  font-size: 1rem;
+}
 
-.block { display: block; width: 100%; }
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.primary:hover {
+  background: #2c2c28;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.secondary:hover {
+  border-color: var(--ink);
+  background: rgb(21 21 19 / 0.04);
+}
+
+.lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.lime:hover {
+  background: #def78c;
+}
+
+.ghost-dark {
+  background: transparent;
+  color: var(--on-ink);
+  border-color: rgb(243 240 232 / 0.3);
+}
+
+.ghost-dark:hover {
+  border-color: var(--on-ink);
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.btn:hover .arrow,
+.textLink:hover .arrow {
+  transform: translateX(3px);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}

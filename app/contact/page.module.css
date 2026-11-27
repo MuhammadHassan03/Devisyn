@@ -1,0 +1,106 @@
+.page {
+  padding-block: clamp(40px, 6vw, 96px) var(--section);
+}
+
+.grid {
+  row-gap: var(--s-8);
+  align-items: start;
+}
+
+.side {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-6);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 1px solid var(--ink);
+}
+
+.title {
+  font-size: var(--fs-h1);
+}
+
+.next {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.n {
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.nTitle {
+  font-weight: 500;
+}
+
+.nText {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.direct {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.direct dt {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.direct dd {
+  margin: 0;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.formCol {
+  grid-column: 1 / -1;
+}
+
+.formCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  padding: clamp(20px, 3vw, 40px);
+  box-shadow: var(--shadow-ui);
+}
+
+.formLabel {
+  color: var(--muted);
+  margin-bottom: var(--s-5);
+}
+
+@media (min-width: 1024px) {
+  .side {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+
+  .formCol {
+    grid-column: 7 / span 6;
+  }
+}

@@ -1,35 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, site } from "@/content/site";
-import { motionCssVars } from "@/lib/motion";
-import { MotionRoot } from "@/components/ui/MotionRoot";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { RevealObserver } from "@/components/ui/RevealObserver";
+import { organizationJsonLd } from "@/lib/jsonld";
 import "@/styles/globals.css";
 
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: site.seo.title,
-  description: site.seo.description,
-  keywords: site.seo.keywords,
+  title: {
+    default: `${site.name} | AI automation for growing businesses`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
     siteName: site.name,
-    title: site.seo.title,
-    description: site.seo.description,
-    locale: "en_US",
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    locale: site.locale,
   },
   twitter: {
     card: "summary_large_image",
-    title: site.seo.title,
-    description: site.seo.description,
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
   },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
@@ -37,18 +46,29 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fff8e8",
+  themeColor: "#f3f0e8",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = [bricolage, hanken, instrument, jetbrains].map((f) => f.variable).join(" ");
+  const fonts = [newsreader, interTight, jetbrains].map((f) => f.variable).join(" ");
 
   return (
-    <html lang="en" className={fonts} style={motionCssVars}>
+    <html lang="en-GB" className={fonts} suppressHydrationWarning>
+      <head>
+        {/* enables reveal styles only when JS runs, so content is never hidden without it */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
-        {children}
-        <MotionRoot />
-        {/* cookie-free analytics, only on Vercel (the privacy page says analytics is used) */}
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <JsonLd data={organizationJsonLd()} />
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
+        <RevealObserver />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>

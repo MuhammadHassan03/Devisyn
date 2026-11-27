@@ -33,7 +33,7 @@ function doPost(e) {
         safe(data.source),
         safe(data.page),
         'New',
-        '',
+        safe(data.notes || ''),
       ]);
     } finally {
       lock.releaseLock();

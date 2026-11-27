@@ -1,0 +1,456 @@
+/* One 10s loop drives everything. Elements offset themselves with --n. */
+.frame {
+  --loop: 10s;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  box-shadow: var(--shadow-ui);
+  overflow: hidden;
+}
+
+.chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.chromeTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chromeMore {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .chromeMore {
+    display: inline;
+  }
+}
+
+.live {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgb(61 107 31 / 0.15);
+}
+
+.tag {
+  flex: none;
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  font-size: 0.6875rem;
+}
+
+.canvas {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-4);
+  background-image: radial-gradient(rgb(21 21 19 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.col {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.inputs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.outputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.node {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-1);
+  min-width: 0;
+}
+
+.node .label {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--ink);
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.nodeActive {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--lime);
+}
+
+.wires {
+  display: none;
+}
+
+.agentCol {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+/* mobile connectors */
+.agentCol::before,
+.agentCol::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: var(--s-5);
+  background: var(--line-strong);
+}
+
+.agentCol::before {
+  bottom: 100%;
+}
+
+.agentCol::after {
+  top: 100%;
+}
+
+.agent {
+  width: 100%;
+  max-width: 320px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--r-2);
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.agentLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--on-ink);
+}
+
+.agentDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.agentSteps {
+  display: grid;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+
+.agentSteps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--on-ink);
+}
+
+.agentSteps li::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--lime);
+}
+
+.tick {
+  flex: none;
+  color: var(--green);
+}
+
+.log {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-2);
+  background: var(--surface);
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
+}
+
+.logTime {
+  color: var(--muted);
+}
+
+.logValue {
+  color: var(--green);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 18 100;
+  stroke-dashoffset: -82;
+  opacity: 0;
+}
+
+@media (min-width: 880px) {
+  .canvas {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.05fr) 64px minmax(0, 1fr);
+    gap: 0;
+    padding: var(--s-6) var(--s-5);
+    min-height: 380px;
+  }
+
+  .inputs,
+  .outputs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .wires {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .agentCol::before,
+  .agentCol::after {
+    display: none;
+  }
+
+  .agent {
+    max-width: none;
+    padding: 18px 20px 20px;
+  }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .live {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+
+  .pulse {
+    animation: travel var(--loop) linear infinite both;
+  }
+
+  .pulseIn {
+    animation-name: travelIn;
+  }
+
+  .pulseOut {
+    animation-name: travelOut;
+  }
+
+  .agentSteps li,
+  .out,
+  .log li {
+    animation: appear var(--loop) var(--ease) infinite both;
+    animation-delay: calc(var(--n, 0) * 0.35s);
+  }
+
+  .agentSteps li {
+    animation-name: appearAgent;
+  }
+
+  .out {
+    animation-name: appearOut;
+  }
+
+  .log li {
+    animation-delay: 0s;
+  }
+
+  .log li:nth-child(1) {
+    animation-name: log1;
+  }
+  .log li:nth-child(2) {
+    animation-name: log2;
+  }
+  .log li:nth-child(3) {
+    animation-name: log3;
+  }
+  .log li:nth-child(4) {
+    animation-name: log4;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 0 6px rgb(61 107 31 / 0.05);
+  }
+}
+
+@keyframes travelIn {
+  0%,
+  6% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  22% {
+    stroke-dashoffset: -18;
+    opacity: 1;
+  }
+  23%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes travelOut {
+  0%,
+  42% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  43% {
+    opacity: 1;
+  }
+  58% {
+    stroke-dashoffset: -18;
+    opacity: 1;
+  }
+  59%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes appearAgent {
+  0%,
+  22% {
+    opacity: 0.25;
+  }
+  26%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes appearOut {
+  0%,
+  52% {
+    opacity: 0.35;
+    border-color: var(--line);
+  }
+  56% {
+    opacity: 1;
+    border-color: var(--ink);
+  }
+  70%,
+  92% {
+    opacity: 1;
+    border-color: var(--line);
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes log1 {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  11%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes log2 {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  33%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes log3 {
+  0%,
+  54% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  57%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes log4 {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  65%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}

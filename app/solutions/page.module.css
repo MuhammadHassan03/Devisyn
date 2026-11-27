@@ -1,0 +1,197 @@
+.jump {
+  margin-top: var(--s-5);
+}
+
+.jump ul {
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.jump a {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.jump a:hover {
+  background: rgb(21 21 19 / 0.03);
+}
+
+.jumpLetter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cat {
+  border-top: 1px solid var(--line);
+}
+
+.cat:nth-of-type(odd) {
+  background: var(--paper-2);
+}
+
+.catGrid {
+  row-gap: var(--s-7);
+  align-items: start;
+}
+
+.catHead {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.letter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(4rem, 3rem + 4vw, 7rem);
+  line-height: 0.8;
+}
+
+.catIntro {
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.outcome {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) 0 0;
+  border-top: 1px solid var(--ink);
+  max-width: 46ch;
+}
+
+.outcome .label {
+  color: var(--green);
+}
+
+.caps {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--ink);
+}
+
+.cap {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-6) var(--s-7);
+  border-bottom: 1px solid var(--line-strong);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.capHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.capN {
+  color: var(--muted);
+  min-width: 36px;
+}
+
+.capSummary {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 40ch;
+}
+
+.capBody {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: var(--s-2);
+}
+
+.capLabel {
+  color: var(--muted);
+  margin-bottom: var(--s-3);
+}
+
+.does {
+  display: grid;
+  gap: 8px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.does li {
+  display: flex;
+  gap: 10px;
+}
+
+.does li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 1px;
+  margin-top: 0.75em;
+  background: var(--ink);
+}
+
+.replaces {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.connections {
+  grid-column: 1 / -1;
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.connections li {
+  display: flex;
+  gap: var(--s-4);
+  align-items: baseline;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.connections .label {
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .jump ul {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--grid-gap);
+  }
+
+  .capBody {
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--grid-gap);
+  }
+
+  .connections {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--grid-gap);
+  }
+}
+
+@media (min-width: 1024px) {
+  .catHead {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+
+  .caps {
+    grid-column: 6 / span 7;
+  }
+
+  .cap .capBody,
+  .cap .capSummary {
+    margin-left: calc(36px + var(--s-4));
+  }
+
+  .connections {
+    grid-column: 4 / span 9;
+  }
+}

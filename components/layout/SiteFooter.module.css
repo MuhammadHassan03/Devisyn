@@ -1,0 +1,91 @@
+.footer {
+  padding-top: var(--s-9);
+  border-top: 1px solid var(--line-dark);
+}
+
+.top {
+  row-gap: var(--s-7);
+  padding-bottom: var(--s-8);
+}
+
+.brand {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.logo {
+  text-decoration: none;
+  width: max-content;
+}
+
+.statement {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  white-space: pre-line;
+  color: var(--on-ink);
+}
+
+.col {
+  grid-column: span 6;
+}
+
+.colTitle {
+  color: var(--on-ink-muted);
+  margin-bottom: var(--s-4);
+}
+
+.col li + li {
+  margin-top: 10px;
+}
+
+.col a {
+  text-decoration: none;
+  font-size: 0.9375rem;
+  color: var(--on-ink);
+  word-break: break-word;
+}
+
+.col a:hover {
+  text-decoration: underline;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-small);
+  color: var(--on-ink-muted);
+}
+
+.bottom ul {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.bottom a {
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--on-ink);
+}
+
+@media (min-width: 720px) {
+  .col {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  .brand {
+    grid-column: 1 / span 4;
+  }
+
+  .col {
+    grid-column: span 2;
+  }
+}

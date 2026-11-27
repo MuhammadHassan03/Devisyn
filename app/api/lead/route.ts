@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
-import { chicagoTimestamp, deliverLead, type Lead } from "@/lib/leadDelivery";
+import { londonTimestamp, deliverLead, type Lead } from "@/lib/leadDelivery";
 import { cleanContext, validateLead } from "@/lib/leadSchema";
 import { rateLimited } from "@/lib/rateLimit";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     ...cleanContext(body),
     userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300),
     ip,
-    receivedAt: chicagoTimestamp(),
+    receivedAt: londonTimestamp(),
   };
 
   try {

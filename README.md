@@ -1,6 +1,8 @@
-# Devisyn landing page
+# Devisyn website
 
-One-page marketing site. Next.js (App Router) + TypeScript + CSS Modules. No UI or animation library, no database.
+Multi-page marketing site for Devisyn, an AI automation studio. Next.js (App Router) + TypeScript + CSS Modules. No UI or animation library, no database. Design rationale and the design system are in `REDESIGN.md`.
+
+Pages: `/` home, `/solutions`, `/industries`, `/industries/[slug]` (one template, four industries), `/how-we-work`, `/about`, `/contact` (Book a Workflow Assessment), `/privacy`, `/terms`.
 
 ## Run it
 
@@ -38,7 +40,9 @@ Put these in `.env.local` for local work and in Vercel (Project Settings, Enviro
 6. Copy the **Web app URL** (ends in `/exec`) into `SHEET_WEBHOOK_URL`. Opening it in a browser should show `{"ok":true,"service":"devisyn lead webhook"}`.
 7. If you edit the script later, use **Deploy > Manage deployments > edit > New version**, otherwise the URL keeps running the old code.
 
-The script creates a `Leads` tab with the columns Date, Name, Business, Type, Email, Phone, Source / UTM, Page, Status (starts as "New"), Notes. Requests without the secret are rejected.
+The script creates a `Leads` tab with the columns Date, Name, Business, Type, Email, Phone, Source / UTM, Page, Status (starts as "New"), Notes. The visitor's optional message goes into Notes. Requests without the secret are rejected.
+
+**Already deployed the script before the redesign?** Paste the updated `docs/google-sheet-lead-script.gs` and publish a new version (step 7), otherwise Notes stays empty. The message still arrives by email either way.
 
 ### 2. Email with Resend (free tier)
 
@@ -57,25 +61,25 @@ If GA4 is installed on the page (`window.gtag`), a successful submission fires t
 | Name | What it does |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The public URL. Canonical tags, sitemap, robots, Open Graph, JSON-LD and `llms.txt` all read it, so moving to a new domain is this one variable (then redeploy). Defaults to `https://devisyn.vercel.app`. |
-| `NEXT_PUBLIC_BOOKING_URL` | Optional. When set, a "Book a 15-minute call" button appears next to the free check (hero, contact, footer, demo summary). Unset, the button is hidden. |
+| `NEXT_PUBLIC_BOOKING_URL` | Optional. When set, the Contact page offers "Choose a slot in our calendar" next to the form. Unset, the link is hidden. |
 
 ### Founder section
 
-Add the photo as `public/brand/founder.jpg` (about 480 x 560, portrait). Until then the section shows initials. Set `founder.linkedin` in `content/site.ts` to show the LinkedIn link; empty hides it.
+The founder introduction appears on the About page only, as text (no photo). Edit it in `founder` in `content/site.ts`. Set `founder.linkedin` to show the LinkedIn link; empty hides it.
 
 ### What is captured per lead
 
-Name, business, type, email, phone (optional), page URL, referrer, `utm_source` / `utm_medium` / `utm_campaign` (remembered from the landing URL for the visit), user agent, and a timestamp in America/Chicago.
+Name, business, industry, email, phone (optional), message (optional), page URL, referrer, `utm_source` / `utm_medium` / `utm_campaign` (remembered from the landing URL for the visit), user agent, and an optional message about their workflow, and a timestamp in Europe/London.
 
 ## Where things live
 
-- `content/site.ts`: every word of copy, plus the site URL. Prices, setup fees and the hero pill live here too.
-- `styles/tokens.css`: colours, fonts, radii, shadows, spacing. `styles/animations.css`: all keyframes, all off under `prefers-reduced-motion`.
-- `components/ui/`: primitives. `components/sections/`: one file per page section. `app/page.tsx` composes them.
-- `app/api/lead/route.ts`: contact form endpoint with honeypot.
-- SEO: `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/route.ts`, `app/opengraph-image.png`, brand kit in `public/brand/`, `lib/jsonld.ts`. See `SEO-NOTES.md`.
+- `content/`: every word of copy. `site.ts` (global, nav, contact form, founder, legal), `home.ts`, `solutions.ts`, `industries.ts` (add an industry here and its page, nav links, sitemap and JSON-LD follow), `process.ts`, `demos.ts` (simulated demo scripts).
+- `styles/tokens.css`: colours, type scale, spacing, radii, motion. `styles/globals.css`: base styles, layout and type primitives, scroll reveals.
+- `components/ui/`: primitives (Button, Logo, SectionHead, JsonLd, RevealObserver). `components/layout/`: header, footer, page intro, closing CTA. `components/home/`, `components/demos/`, `components/industry/`, `components/shared/`, `components/forms/`.
+- `app/api/lead/route.ts`: form endpoint with honeypot and rate limit. Validation in `lib/leadSchema.ts` is shared with the browser.
+- SEO: per-page `metadata`, `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/route.ts`, `app/opengraph-image.tsx` (generated card), `lib/jsonld.ts` (Organization, Service, FAQPage, BreadcrumbList). See `SEO-NOTES.md` for crawler research.
 
-Client components (`"use client"`) are only the rotating word, hero call feed, services explorer, pricing toggle, FAQ accordion and contact form.
+Motion is CSS only. Every animation is disabled under `prefers-reduced-motion`, and reveal effects only apply when JavaScript runs.
 
 ## Deploy to Vercel
 
@@ -86,4 +90,13 @@ Client components (`"use client"`) are only the rotating word, hero call feed, s
 
 ## Checks
 
-`npm run build` passes. Lighthouse on `/` (local production build): SEO 100, accessibility 100, best practices 100, performance 100 desktop and 93 mobile.
+| Command | What it checks |
+| --- | --- |
+| `npm run lint` | TypeScript across the project. |
+| `npm test` | Unit tests (Node's built-in runner, no extra dependencies): form validation, lead delivery and rate limiting, voice-demo helpers, the content behind every section, sitemap, robots, `llms.txt` and structured data. |
+| `npm run test:smoke` | With the site running (`npm run dev`, or `BASE_URL=... npm run test:smoke`): loads every page, checks each section is rendered, every internal link returns 200, the API rejects bad input and unknown pages 404. |
+| `npm run build` | Production build. All pages are statically generated except `/api/lead`. |
+
+### Voice demo audio
+
+The voice receptionist demo has a "Play with sound" button. It plays a UK ring tone (Web Audio) and reads the call aloud with the browser's built-in speech voices (Web Speech API), choosing two different British voices for the assistant and the caller where available. No audio files or services are involved. Browsers only allow sound after a click, so the demo plays silently until the visitor turns sound on. The helpers are in `lib/voice.ts` and `lib/useCallAudio.ts`.

@@ -1,0 +1,45 @@
+.head {
+  row-gap: var(--s-5);
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+
+.label {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.index {
+  color: var(--ink);
+}
+
+:global(.on-ink) .index {
+  color: var(--lime);
+}
+
+.body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.h1 {
+  font-size: var(--fs-h1);
+}
+
+.intro {
+  max-width: 54ch;
+}
+
+@media (min-width: 960px) {
+  .label {
+    grid-column: 1 / span 3;
+    padding-top: 0.9em;
+  }
+
+  .body {
+    grid-column: 4 / span 9;
+  }
+}

@@ -1,0 +1,42 @@
+.intro {
+  padding-top: clamp(40px, 6vw, 96px);
+  padding-bottom: clamp(24px, 4vw, 56px);
+}
+
+.head {
+  margin-bottom: 0;
+}
+
+.crumbs {
+  margin-bottom: var(--s-7);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.crumbs [aria-current] {
+  color: var(--ink);
+}

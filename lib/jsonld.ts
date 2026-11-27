@@ -1,12 +1,14 @@
 import { SITE_URL, site } from "@/content/site";
+import type { Industry } from "@/content/industries";
+import { industries } from "@/content/industries";
+import { solutions } from "@/content/solutions";
 
 const ORG_ID = `${SITE_URL}/#organization`;
-const BUSINESS_ID = `${SITE_URL}/#service-provider`;
+const PROVIDER_ID = `${SITE_URL}/#service-provider`;
 
-/** Structured data for the single page, built from content/site.ts so it never drifts from the visible copy. */
-export function buildJsonLd() {
-  const { name, seo, services, industries, pricing, faq, contact, founder } = site;
-
+/** Site-wide graph: organisation, website and the service provider. Built from content so it never drifts. */
+export function organizationJsonLd() {
+  const { name, description, contact, founder } = site;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -17,15 +19,14 @@ export function buildJsonLd() {
         url: SITE_URL,
         email: contact.email,
         sameAs: [contact.linkedin, contact.instagram],
+        logo: `${SITE_URL}/icon-512.png`,
+        description,
         founder: {
           "@type": "Person",
           name: founder.name,
           jobTitle: founder.role,
           ...(founder.linkedin ? { sameAs: [founder.linkedin] } : {}),
         },
-        logo: `${SITE_URL}/icon-512.png`,
-        image: `${SITE_URL}/opengraph-image.png`,
-        description: seo.description,
       },
       {
         "@type": "WebSite",
@@ -33,69 +34,68 @@ export function buildJsonLd() {
         url: SITE_URL,
         name,
         publisher: { "@id": ORG_ID },
-        inLanguage: "en",
+        inLanguage: "en-GB",
       },
       {
         "@type": "ProfessionalService",
-        "@id": BUSINESS_ID,
+        "@id": PROVIDER_ID,
         name,
         url: SITE_URL,
-        description: seo.description,
-        parent: { "@id": ORG_ID },
-        areaServed: "United States",
-        audience: industries.items.map((i) => ({ "@type": "Audience", audienceType: i.audience })),
+        description,
+        parentOrganization: { "@id": ORG_ID },
+        areaServed: [{ "@type": "Country", name: "United Kingdom" }, "Worldwide"],
         email: contact.email,
-        serviceType: "Missed-call text-back, call answering and lead follow-up for small businesses",
-        hasOfferCatalog: { "@id": `${SITE_URL}/#plans` },
-      },
-      ...services.map((service) => ({
-        "@type": "Service",
-        "@id": `${SITE_URL}/#service-${service.n}`,
-        name: service.name,
-        description: `${service.headline} ${service.body}`,
-        provider: { "@id": BUSINESS_ID },
-        audience: { "@type": "Audience", audienceType: service.bestFor },
-        url: `${SITE_URL}/#services`,
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "USD",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            priceType: "https://schema.org/MinimumAdvertisedPrice",
-            price: service.priceFrom,
-            priceCurrency: "USD",
-            unitText: service.priceUnit === "mo" ? "month" : "campaign",
-          },
-        },
-      })),
-      {
-        "@type": "OfferCatalog",
-        "@id": `${SITE_URL}/#plans`,
-        name: `${name} plans`,
-        itemListElement: pricing.plans.map((plan) => ({
-          "@type": "Offer",
-          name: plan.name,
-          description: `${plan.blurb} Includes: ${plan.features.join(", ")}.`,
-          url: `${SITE_URL}/#pricing`,
-          priceCurrency: "USD",
-          price: plan.priceMonthly,
-          priceSpecification: [
-            { "@type": "UnitPriceSpecification", price: plan.priceMonthly, priceCurrency: "USD", unitText: "month", name: "Billed monthly" },
-            { "@type": "UnitPriceSpecification", price: plan.priceYearly, priceCurrency: "USD", unitText: "month", name: "Billed yearly" },
-            { "@type": "UnitPriceSpecification", price: plan.setup, priceCurrency: "USD", priceType: "https://schema.org/OneTimeFee", name: "One-time setup" },
-          ],
-          seller: { "@id": ORG_ID },
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: faq.items.map(({ q, a }) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
+        knowsAbout: ["AI agents", "Workflow automation", "Voice AI", "Business process automation", "LLM workflows"],
+        audience: industries.map((i) => ({ "@type": "BusinessAudience", audienceType: `${i.name}: ${i.sectors.join(", ")}` })),
       },
     ],
+  };
+}
+
+export function solutionsJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": solutions.flatMap((cat) =>
+      cat.capabilities.map((c) => ({
+        "@type": "Service",
+        "@id": `${SITE_URL}/solutions#${c.id}`,
+        name: c.name,
+        category: cat.name,
+        description: `${c.summary} ${c.does.join(". ")}.`,
+        provider: { "@id": PROVIDER_ID },
+        areaServed: "United Kingdom",
+        url: `${SITE_URL}/solutions#${c.id}`,
+      })),
+    ),
+  };
+}
+
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+}
+
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: `${SITE_URL}${t.path}` })),
+  };
+}
+
+export function industryJsonLd(industry: Industry) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/industries/${industry.slug}#service`,
+    name: `AI automation for ${industry.name.toLowerCase()}`,
+    description: industry.metaDescription,
+    provider: { "@id": PROVIDER_ID },
+    areaServed: "United Kingdom",
+    audience: { "@type": "BusinessAudience", audienceType: industry.sectors.join(", ") },
+    url: `${SITE_URL}/industries/${industry.slug}`,
   };
 }

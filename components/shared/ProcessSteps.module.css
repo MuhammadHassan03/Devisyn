@@ -1,0 +1,147 @@
+.steps {
+  display: grid;
+  gap: 0;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: 0 0 var(--s-7) 36px;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.step:last-child .marker::before {
+  display: none;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+}
+
+.step:first-child .node {
+  background: var(--lime);
+}
+
+.n {
+  color: var(--muted);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.summary {
+  color: var(--ink-2);
+  max-width: 36ch;
+}
+
+.happens {
+  display: grid;
+  gap: 8px;
+  margin-top: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.happens li {
+  display: flex;
+  gap: 10px;
+}
+
+.happens li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 1px;
+  margin-top: 0.75em;
+  background: var(--ink);
+}
+
+.meta {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.meta dt {
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.meta dd {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 960px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  .step {
+    padding: 36px 0 0;
+  }
+
+  .marker {
+    left: 0;
+    right: calc(var(--grid-gap) * -1);
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 13px;
+  }
+
+  .marker::before {
+    left: 20px;
+    right: 0;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .step:last-child .marker::before {
+    display: block;
+    right: 0;
+    background: linear-gradient(to right, var(--line-strong), transparent);
+  }
+
+  .node {
+    top: 0;
+  }
+}

@@ -1,0 +1,79 @@
+.wrap {
+  row-gap: var(--s-7);
+  align-items: start;
+}
+
+.byline {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+}
+
+.byline .label {
+  color: var(--muted);
+}
+
+.capName {
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.015em;
+}
+
+.text {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.quote {
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.5rem);
+  line-height: 1.2;
+  margin-bottom: var(--s-3);
+}
+
+.para {
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4) var(--s-5);
+  margin: var(--s-4) 0 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+
+.link {
+  font-weight: 500;
+}
+
+@media (min-width: 960px) {
+  .byline {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+
+  .text {
+    grid-column: 6 / span 7;
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
